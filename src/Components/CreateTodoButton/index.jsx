@@ -1,12 +1,7 @@
 import React from 'react';
 import './CreateTodoButton.css';
-import { TodoContext } from '../TodoContext/TodoContext';
 
-function CreateTodoButton() {
-  const {
-    setOpenModal
-  } = React.useContext(TodoContext);
-
+function CreateTodoButton({ setOpenModal }) {
   return (
     <button
       className='create-button'
