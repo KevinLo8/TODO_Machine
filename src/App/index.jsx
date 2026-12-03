@@ -11,6 +11,7 @@ import { TodosError } from '../Components/TodosError';
 import { TodosEmpty } from '../Components/TodosEmpty';
 import { TodoForm } from '../Components/TodoForm';
 import { SearchedEmpty } from '../Components/SearchedEmpty';
+import { ChangeAlert } from '../Components/ChangeAlert'
 import { Modal } from '../Components/TodoModal';
 
 function App() {
@@ -26,7 +27,8 @@ function App() {
     searchValue,
     setSearchValue,
     addTodo,
-    setOpenModal
+    setOpenModal,
+    sincronizeTodos
   } = useTodos();
 
   return (
@@ -83,7 +85,11 @@ function App() {
           />
 
         </Modal>
+
       )}
+
+      <ChangeAlert sincronize={sincronizeTodos} />
+
     </React.Fragment>
   );
 }

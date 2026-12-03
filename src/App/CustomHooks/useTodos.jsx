@@ -9,6 +9,7 @@ function useTodos() {
         updateItem: updateTodos,
         loading,
         error,
+        sincronizeItem: sincronizeTodos
     } = UseLocalStorage('TODOs_V1', []);
     const [searchValue, setSearchValue] = React.useState('');
     const [openModal, setOpenModal] = React.useState(false);
@@ -57,7 +58,8 @@ function useTodos() {
         error,
         openModal,
         setOpenModal,
-        addTodo
+        addTodo,
+        sincronizeTodos
     };
 }
 

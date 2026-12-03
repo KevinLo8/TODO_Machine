@@ -10,7 +10,7 @@ function TodoList(props) {
 
             {(!!props.totalTodos && !props.searchedTodos.length) && props.onEmptySearch(props.searchText)}
 
-            {props.searchedTodos.map(props.render)}
+            {(!props.loading && !props.error) && props.searchedTodos.map(props.render)}
 
             <ul className="list">
                 {props.children}
