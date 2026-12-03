@@ -3,12 +3,13 @@ import { UseLocalStorage } from "./useLocalStorage";
 
 const TodoContext = React.createContext();
 
-function TodoProvider({ children }) {
+function useTodos() {
     const {
         item: todos,
         updateItem: updateTodos,
         loading,
         error,
+        sincronizeItem: sincronizeTodos
     } = UseLocalStorage('TODOs_V1', []);
     const [searchValue, setSearchValue] = React.useState('');
     const [openModal, setOpenModal] = React.useState(false);
@@ -45,26 +46,21 @@ function TodoProvider({ children }) {
         updateTodos(newTodos);
     };
 
-    return (
-        <TodoContext.Provider
-            value={{
-                completedTodos,
-                totalTodos,
-                searchValue,
-                setSearchValue,
-                searchedTodos,
-                completeTodo,
-                deleteTodo,
-                loading,
-                error,
-                openModal,
-                setOpenModal,
-                addTodo
-            }}
-        >
-            {children}
-        </TodoContext.Provider>
-    );
+    return {
+        completedTodos,
+        totalTodos,
+        searchValue,
+        setSearchValue,
+        searchedTodos,
+        completeTodo,
+        deleteTodo,
+        loading,
+        error,
+        openModal,
+        setOpenModal,
+        addTodo,
+        sincronizeTodos
+    };
 }
 
-export { TodoContext, TodoProvider };
+export { useTodos };

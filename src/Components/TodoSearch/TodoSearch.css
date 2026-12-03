@@ -24,3 +24,7 @@
 .search-input:focus {
     outline-color: aqua;
 }
+
+.search-input:disabled {
+    opacity: 25%;
+}
